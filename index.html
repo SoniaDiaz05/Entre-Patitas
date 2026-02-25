@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Entre Patitas — Tu tienda de mascotas favorita</title>
+  <meta name="description" content="Encuentra los mejores productos para tu mascota: alimentos, accesorios y más. Envío a todo el país." />
+  <meta name="keywords" content="tienda mascotas, productos perros, productos gatos, accesorios mascotas, Lima, Perú" />
+  <meta name="author" content="Entre Patitas" />
+  <!-- Open Graph -->
+  <meta property="og:title" content="Entre Patitas — Tu tienda de mascotas favorita" />
+  <meta property="og:description" content="Productos premium para el bienestar de tus mascotas." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="assets/images/favicon.png" type="image/png">
+  <link rel="stylesheet" href="assets/css/main.css" />
+  <script src="assets/js/main.js" defer></script>
+</head>
+<body>
+  <!-- Page loader -->
+  <div class="page-loader" id="page-loader" aria-hidden="true">
+    <div class="loader-spinner"></div>
+  </div>
+
+  <!-- Header -->
+  <div id="header-placeholder"></div>
+
+  <main id="main-content">
+
+    <!-- ─── Hero Carousel ─────────────────────── -->
+    <section aria-label="Ofertas destacadas">
+      <div class="carousel" role="region" aria-label="Carrusel de promociones" aria-roledescription="carousel">
+
+        <div class="carousel__track">
+          <!-- Slide 1 -->
+          <div class="carousel__slide" aria-label="Slide 1 de 3">
+            <img src="assets/images/mascotas-felices.webp" alt="Mascotas felices con productos Entre Patitas" />
+            <div class="carousel__content container">
+              <div class="badge">Nueva colección</div>
+              <h1>Todo el amor para tu mascota 🐾</h1>
+              <p>Descubre nuestra selección de productos premium. Calidad garantizada para el bienestar de quienes más amas.</p>
+              <a href="pages/productos.html" class="btn btn-primary btn-lg">Ver productos</a>
+            </div>
+          </div>
+
+          <!-- Slide 2 -->
+          <div class="carousel__slide" aria-label="Slide 2 de 3">
+            <img src="assets/images/mascotas-comiendo.webp" alt="Alimentos naturales para mascotas" />
+            <div class="carousel__content container">
+              <div class="badge">🍖 Nutrición</div>
+              <h1>Alimenta con lo mejor</h1>
+              <p>Alimentos naturales y balanceados para perros y gatos. Sin aditivos artificiales, con todo el sabor que merecen.</p>
+              <a href="pages/productos.html" class="btn btn-primary btn-lg">Explorar alimentos</a>
+            </div>
+          </div>
+
+          <!-- Slide 3 -->
+          <div class="carousel__slide" aria-label="Slide 3 de 3">
+            <img src="assets/images/mascotas-accesorios.webp" alt="Accesorios y juguetes para mascotas" />
+            <div class="carousel__content container">
+              <div class="badge">🎉 Oferta</div>
+              <h1>Accesorios que enamoran</h1>
+              <p>Juguetes, camas, transportadoras y más. Hasta 30% de descuento en accesorios seleccionados esta semana.</p>
+              <a href="pages/productos.html" class="btn btn-primary btn-lg">Ver ofertas</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Controls -->
+        <button class="carousel__arrow carousel__arrow--prev" aria-label="Slide anterior">‹</button>
+        <button class="carousel__arrow carousel__arrow--next" aria-label="Siguiente slide">›</button>
+        <div class="carousel__controls" role="tablist" aria-label="Slides">
+          <button class="carousel__dot active" role="tab" aria-label="Ir al slide 1" aria-selected="true"></button>
+          <button class="carousel__dot" role="tab" aria-label="Ir al slide 2" aria-selected="false"></button>
+          <button class="carousel__dot" role="tab" aria-label="Ir al slide 3" aria-selected="false"></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── Categorías ───────────────────────── -->
+    <section class="section" aria-labelledby="cat-heading">
+      <div class="container">
+        <span class="badge">Categorías</span>
+        <h2 class="section-title" id="cat-heading">¿Para quién es tu mascota?</h2>
+        <p class="section-subtitle">Encuentra exactamente lo que necesita</p>
+        <div class="categories-grid">
+          <a href="pages/productos.html" class="category-card" aria-label="Productos para perros">
+            <div class="category-card__icon">🐶</div>
+            <div class="category-card__name">Perros</div>
+            <div class="category-card__count">4 productos</div>
+          </a>
+          <a href="pages/productos.html" class="category-card" aria-label="Productos para gatos">
+            <div class="category-card__icon">🐱</div>
+            <div class="category-card__name">Gatos</div>
+            <div class="category-card__count">4 productos</div>
+          </a>
+          <a href="pages/productos.html" class="category-card" aria-label="Accesorios para mascotas">
+            <div class="category-card__icon">🎒</div>
+            <div class="category-card__name">Accesorios</div>
+            <div class="category-card__count">4 productos</div>
+          </a>
+          <a href="pages/productos.html" class="category-card" aria-label="Alimentos para mascotas">
+            <div class="category-card__icon">🍖</div>
+            <div class="category-card__name">Alimentos</div>
+            <div class="category-card__count">8 productos</div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── Productos destacados ─────────────── -->
+    <section class="section" style="background:var(--neutral-100);" aria-labelledby="feat-heading">
+      <div class="container">
+        <span class="badge">⭐ Destacados</span>
+        <h2 class="section-title" id="feat-heading">Los más queridos</h2>
+        <p class="section-subtitle">Productos que nuestros clientes aman</p>
+        <div class="products-grid" id="featured-products" aria-label="Productos destacados"></div>
+        <div style="text-align:center;margin-top:2rem;">
+          <a href="pages/productos.html" class="btn btn-outline btn-lg">Ver todos los productos →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── Promo Banner ─────────────────────── -->
+    <section class="section" aria-label="Promoción especial">
+      <div class="container">
+        <div class="promo-banner">
+          <div>
+            <span class="promo-badge">🎁 OFERTA ESPECIAL</span>
+            <h2>Primera compra con 15% OFF</h2>
+            <p>Regístrate hoy y recibe un descuento exclusivo en tu primer pedido. Sin condiciones.</p>
+          </div>
+          <div style="flex-shrink:0;">
+            <button class="btn btn-outline" style="background:var(--white);color:var(--orange-600);border-color:var(--white);font-size:1rem;padding:.9rem 2rem;"
+              onclick="Auth.openAuthModal()">
+              Registrarme gratis
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── Testimonios ──────────────────────── -->
+    <section class="section" aria-labelledby="test-heading">
+      <div class="container">
+        <span class="badge">💬 Testimonios</span>
+        <h2 class="section-title" id="test-heading">Lo que dicen nuestros clientes</h2>
+        <p class="section-subtitle">Miles de mascotas felices no pueden estar equivocadas</p>
+        <div class="testimonials-grid">
+          <article class="testimonial-card" aria-label="Testimonio de María G.">
+            <div class="stars" aria-label="5 estrellas">★★★★★</div>
+            <p class="testimonial-card__quote">El alimento llegó súper rápido y a Peluchín le encantó. Es la primera vez que come con tanta emoción. ¡Definitivamente volvemos!</p>
+            <div class="testimonial-card__author">
+              <img src="https://picsum.photos/seed/rev1/80/80" alt="Foto de perfil de María G." class="testimonial-card__avatar" />
+              <div>
+                <div class="testimonial-card__name">María G.</div>
+                <div class="testimonial-card__meta">Lima · Dueña de Peluchín 🐶</div>
+              </div>
+            </div>
+          </article>
+          <article class="testimonial-card" aria-label="Testimonio de Carlos M.">
+            <div class="stars" aria-label="5 estrellas">★★★★★</div>
+            <p class="testimonial-card__quote">El árbol rascador para mi gata Luna es increíble. La calidad es excelente y el precio muy justo. El equipo de Entre Patitas es muy atento.</p>
+            <div class="testimonial-card__author">
+              <img src="https://picsum.photos/seed/rev2/80/80" alt="Foto de perfil de Carlos M." class="testimonial-card__avatar" />
+              <div>
+                <div class="testimonial-card__name">Carlos M.</div>
+                <div class="testimonial-card__meta">Miraflores · Papá de Luna 🐱</div>
+              </div>
+            </div>
+          </article>
+          <article class="testimonial-card" aria-label="Testimonio de Rosa P.">
+            <div class="stars" aria-label="4 estrellas">★★★★☆</div>
+            <p class="testimonial-card__quote">Compré la transportadora para mi perrita y es perfecta para viajes. Muy cómoda y segura. Recomiendo esta tienda sin dudar.</p>
+            <div class="testimonial-card__author">
+              <img src="https://picsum.photos/seed/rev3/80/80" alt="Foto de perfil de Rosa P." class="testimonial-card__avatar" />
+              <div>
+                <div class="testimonial-card__name">Rosa P.</div>
+                <div class="testimonial-card__meta">San Isidro · Mamá de Coco 🐕</div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── Servicios ────────────────────────── -->
+    <section class="section" style="background:var(--teal-50);" aria-labelledby="svc-heading">
+      <div class="container">
+        <span class="badge" style="background:var(--teal-100);color:var(--teal-700);">Servicios</span>
+        <h2 class="section-title" id="svc-heading">¿Por qué elegirnos?</h2>
+        <p class="section-subtitle">Comprometidos con el bienestar de tu mascota</p>
+        <div class="categories-grid">
+          <div class="category-card">
+            <div class="category-card__icon">🚚</div>
+            <div class="category-card__name">Envío rápido</div>
+            <div class="category-card__count">Entrega en 24–48h</div>
+          </div>
+          <div class="category-card">
+            <div class="category-card__icon">🛡️</div>
+            <div class="category-card__name">Calidad garantizada</div>
+            <div class="category-card__count">Productos certificados</div>
+          </div>
+          <div class="category-card">
+            <div class="category-card__icon">💳</div>
+            <div class="category-card__name">Pago seguro</div>
+            <div class="category-card__count">Múltiples métodos</div>
+          </div>
+          <div class="category-card">
+            <div class="category-card__icon">🤝</div>
+            <div class="category-card__name">Soporte 24/7</div>
+            <div class="category-card__count">Siempre disponibles</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <div id="footer-placeholder"></div>
+
+</body>
+</html>

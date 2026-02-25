@@ -1,0 +1,150 @@
+<header class="site-header" role="banner">
+  <nav class="nav" role="navigation" aria-label="Navegación principal">
+
+    <!-- Logo -->
+    <a href="/index.html" class="nav__logo" aria-label="Entre Patitas - Inicio">
+      🐾 Entre<span>Patitas</span>
+    </a>
+
+    <!-- Desktop nav links -->
+    <ul class="nav__links" role="list">
+      <li><a href="/index.html">Inicio</a></li>
+      <li><a href="/pages/productos.html">Productos</a></li>
+      <li><a href="/pages/nosotros.html">Nosotros</a></li>
+      <li><a href="/pages/contacto.html">Contacto</a></li>
+    </ul>
+
+    <!-- Actions -->
+    <div class="nav__actions">
+
+      <!-- Desktop-only: auth + cart -->
+      <div class="nav__desktop-only">
+        <div id="auth-area">
+          <button class="user-btn" onclick="Auth.openAuthModal()" aria-label="Iniciar sesión">
+            👤 Iniciar sesión
+          </button>
+        </div>
+        <button class="cart-btn" aria-label="Ver carrito de compras">
+          🛒
+          <span class="cart-btn__badge hidden" aria-live="polite">0</span>
+        </button>
+      </div>
+
+      <!-- Hamburger — mobile only -->
+      <button class="hamburger" id="hamburger"
+        aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu">
+        <span class="hamburger__line"></span>
+        <span class="hamburger__line"></span>
+        <span class="hamburger__line"></span>
+        <!-- Cart indicator dot -->
+        <span class="hamburger__dot" id="hamburger-dot" aria-hidden="true"></span>
+      </button>
+
+    </div>
+  </nav>
+
+  <!-- ═══ Mobile Menu ═══════════════════════════════════════════ -->
+  <div class="mobile-menu" id="mobile-menu"
+    role="navigation" aria-label="Menú móvil">
+
+    <!-- Nav links -->
+    <nav class="mobile-menu__links" aria-label="Páginas principales">
+      <a href="/index.html">🏠 Inicio</a>
+      <a href="/pages/productos.html">🛍️ Productos</a>
+      <a href="/pages/nosotros.html">💛 Nosotros</a>
+      <a href="/pages/contacto.html">📬 Contacto</a>
+    </nav>
+
+    <div class="mobile-menu__divider"></div>
+
+    <!-- Cart + Auth inside mobile menu -->
+    <div class="mobile-menu__actions">
+
+      <!-- Cart row button -->
+      <div class="mobile-menu__cart-row" role="button" tabindex="0"
+        onclick="Cart.renderCartModal(); UI.openModal('cart-modal'); document.getElementById('hamburger').classList.remove('open'); document.getElementById('mobile-menu').classList.remove('open');"
+        onkeydown="if(event.key==='Enter')this.click()"
+        aria-label="Abrir carrito de compras">
+        <span class="mobile-menu__cart-label">🛒 Mi carrito</span>
+        <span class="mobile-menu__cart-badge hidden" id="mobile-cart-badge" aria-live="polite">0</span>
+      </div>
+
+      <!-- Auth area -->
+      <div class="mobile-menu__auth" id="mobile-auth-area">
+        <button class="user-btn" style="width:100%;justify-content:center;border-radius:var(--radius-md);padding:.75rem 1rem;"
+          onclick="Auth.openAuthModal()" aria-label="Iniciar sesión">
+          👤 Iniciar sesión
+        </button>
+      </div>
+
+    </div>
+  </div>
+</header>
+
+<!-- ═══ Cart Modal ══════════════════════════════════════════════ -->
+<div class="modal-overlay" id="cart-modal" role="dialog" aria-modal="true" aria-labelledby="cart-modal-title">
+  <div class="modal">
+    <div class="modal__header">
+      <h2 class="modal__title" id="cart-modal-title">🛒 Mi carrito</h2>
+      <button class="modal__close" onclick="UI.closeModal('cart-modal')" aria-label="Cerrar carrito">✕</button>
+    </div>
+    <div class="modal__body" id="cart-modal-body">
+      <div class="cart-empty">
+        <div class="cart-empty__icon">🛒</div>
+        <p>Tu carrito está vacío</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ Auth Modal ══════════════════════════════════════════════ -->
+<div class="modal-overlay" id="auth-modal" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+  <div class="modal">
+    <div class="modal__header">
+      <h2 class="modal__title" id="auth-modal-title">🐾 Bienvenido/a</h2>
+      <button class="modal__close" onclick="UI.closeModal('auth-modal')" aria-label="Cerrar">✕</button>
+    </div>
+    <div class="modal__body">
+      <div class="modal__tabs" role="tablist">
+        <button class="modal__tab active" data-tab="panel-login" role="tab" aria-selected="true">Iniciar sesión</button>
+        <button class="modal__tab" data-tab="panel-register" role="tab" aria-selected="false">Registrarse</button>
+      </div>
+
+      <!-- Login panel -->
+      <div id="panel-login" class="auth-panel">
+        <form id="login-form" class="form-stack" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="login-email">Email</label>
+            <input class="form-input" id="login-email" type="email" placeholder="tu@email.com" required autocomplete="email" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="login-pass">Contraseña</label>
+            <input class="form-input" id="login-pass" type="password" placeholder="••••••••" required autocomplete="current-password" />
+          </div>
+          <p id="login-error" style="color:#ef4444;font-size:.85rem;" role="alert"></p>
+          <button type="submit" class="btn btn-primary btn-block btn-lg">Iniciar sesión</button>
+        </form>
+      </div>
+
+      <!-- Register panel -->
+      <div id="panel-register" class="auth-panel" style="display:none;">
+        <form id="register-form" class="form-stack" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="reg-name">Nombre completo</label>
+            <input class="form-input" id="reg-name" type="text" placeholder="Tu nombre" required autocomplete="name" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="reg-email">Email</label>
+            <input class="form-input" id="reg-email" type="email" placeholder="tu@email.com" required autocomplete="email" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="reg-pass">Contraseña</label>
+            <input class="form-input" id="reg-pass" type="password" placeholder="Mínimo 6 caracteres" required autocomplete="new-password" />
+          </div>
+          <p id="reg-error" style="color:#ef4444;font-size:.85rem;" role="alert"></p>
+          <button type="submit" class="btn btn-primary btn-block btn-lg">Crear cuenta</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

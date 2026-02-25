@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Productos para mascotas — Entre Patas</title>
+  <meta name="description" content="Explora nuestra amplia selección de productos para perros, gatos y más. Precios increíbles y calidad garantizada." />
+  <meta name="keywords" content="productos mascotas, alimento perros, accesorios gatos, tienda mascotas Lima" />
+  <meta name="author" content="Entre Patas" />
+  <link rel="stylesheet" href="../assets/css/main.css" />
+  <link rel="icon" href="../assets/images/favicon.png" type="image/png">
+  <script src="../assets/js/main.js" defer></script>
+</head>
+<body>
+
+  <div class="page-loader" id="page-loader" aria-hidden="true">
+    <div class="loader-spinner"></div>
+  </div>
+
+  <div id="header-placeholder"></div>
+
+  <main id="main-content">
+
+    <!-- Page Hero -->
+    <section class="page-hero" aria-label="Encabezado de productos">
+      <div class="container">
+        <div class="badge" style="background:rgba(255,255,255,.2);color:var(--white);">Catálogo completo</div>
+        <h1>Nuestros productos</h1>
+        <p>Calidad y variedad para el bienestar de tu compañero peludo</p>
+      </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="section" aria-labelledby="products-heading">
+      <div class="container">
+        <h2 class="sr-only" id="products-heading">Catálogo de productos</h2>
+
+        <!-- Search Bar -->
+        <div class="search-bar" role="search">
+          <div class="search-bar__inner">
+            <span class="search-bar__icon" aria-hidden="true">🔍</span>
+            <input
+              class="search-bar__input"
+              id="product-search"
+              type="search"
+              placeholder="Buscar productos por nombre…"
+              aria-label="Buscar productos"
+              autocomplete="off"
+              spellcheck="false"
+            />
+            <button class="search-bar__clear" id="search-clear" aria-label="Limpiar búsqueda" hidden>✕</button>
+          </div>
+          <p class="search-bar__status" id="search-status" aria-live="polite" aria-atomic="true"></p>
+        </div>
+
+        <!-- Filter Pills -->
+        <div class="filter-pills" role="group" aria-label="Filtrar por categoría">
+          <button class="filter-pill active" data-cat="all" aria-pressed="true">🐾 Todos</button>
+          <button class="filter-pill" data-cat="Perros" aria-pressed="false">🐶 Perros</button>
+          <button class="filter-pill" data-cat="Gatos" aria-pressed="false">🐱 Gatos</button>
+          <button class="filter-pill" data-cat="Accesorios" aria-pressed="false">🎒 Accesorios</button>
+        </div>
+
+        <!-- Products Grid -->
+        <div class="products-grid" id="products-grid" aria-label="Lista de productos" aria-live="polite">
+          <!-- Filled by JS -->
+        </div>
+
+        <!-- Empty state -->
+        <div class="search-empty" id="search-empty">
+          <div class="search-empty__icon">🐾</div>
+          <h3>Sin resultados</h3>
+          <p id="search-empty-msg">No encontramos productos con ese nombre.</p>
+          <button class="btn btn-outline btn-sm" onclick="Products.resetSearch()">Ver todos los productos</button>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <div id="footer-placeholder"></div>
+
+</body>
+</html>

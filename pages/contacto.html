@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contacto — Entre Patitas</title>
+  <meta name="description" content="Comunícate con el equipo de Entre Patitas. Estamos aquí para ayudarte con todo lo que necesitas para tu mascota." />
+  <meta name="keywords" content="contacto, Entre Patitas, atención cliente, Lima, mascotas" />
+  <meta name="author" content="Entre Patitas" />
+  <link rel="stylesheet" href="../assets/css/main.css" />
+  <link rel="icon" href="../assets/images/favicon.png" type="image/png">
+  <script src="../assets/js/main.js" defer></script>
+</head>
+<body>
+
+  <div class="page-loader" id="page-loader" aria-hidden="true">
+    <div class="loader-spinner"></div>
+  </div>
+
+  <div id="header-placeholder"></div>
+
+  <main id="main-content">
+
+    <!-- Page Hero -->
+    <section class="page-hero" aria-label="Encabezado de contacto">
+      <div class="container">
+        <div class="badge" style="background:rgba(255,255,255,.2);color:var(--white);">Estamos aquí para ti</div>
+        <h1>Contáctanos 📬</h1>
+        <p>¿Tienes alguna pregunta o necesitas ayuda? Escríbenos y te responderemos pronto.</p>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section" aria-labelledby="contact-heading">
+      <div class="container">
+        <h2 class="sr-only" id="contact-heading">Información de contacto y formulario</h2>
+        <div class="contact-grid">
+
+          <!-- Info -->
+          <div class="contact-info">
+            <div>
+              <span class="badge">Información</span>
+              <h2 style="margin-top:.5rem;">¿Cómo podemos ayudarte?</h2>
+              <p style="margin-top:.75rem;">Nuestro equipo está disponible para responder tus preguntas sobre productos, pedidos, o cualquier consulta sobre el cuidado de tu mascota.</p>
+            </div>
+
+            <div class="contact-item">
+              <div class="contact-item__icon" aria-hidden="true">📍</div>
+              <div>
+                <h4>Dirección</h4>
+                <p>Av. Benavides 1234, Surco<br />Lima, Perú 15039</p>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <div class="contact-item__icon" aria-hidden="true">📞</div>
+              <div>
+                <h4>Teléfono</h4>
+                <p><a href="tel:+51987654321">+51 987 654 321</a></p>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <div class="contact-item__icon" aria-hidden="true">✉️</div>
+              <div>
+                <h4>Email</h4>
+                <p><a href="mailto:hola@entrePatitas.pe">hola@entrePatitas.pe</a></p>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <div class="contact-item__icon" aria-hidden="true">🕐</div>
+              <div>
+                <h4>Horario de atención</h4>
+                <p>Lunes a Sábado: 9:00 am – 7:00 pm<br />Domingo: 10:00 am – 4:00 pm</p>
+              </div>
+            </div>
+
+            <!-- Map placeholder -->
+            <div class="map-placeholder" role="img" aria-label="Mapa de ubicación de Entre Patitas en Surco, Lima">
+              <span style="font-size:2.5rem;">🗺️</span>
+              <span>Av. Benavides 1234, Surco – Lima</span>
+              <span style="font-size:.85rem;opacity:.7;">Cerca al Jockey Plaza</span>
+            </div>
+
+          </div>
+
+          <!-- Form -->
+          <div class="contact-form-wrap">
+            <span class="badge">Escríbenos</span>
+            <h2 style="margin:0.5rem 0 1.5rem;">Envíanos un mensaje</h2>
+            <form id="contact-form" class="form-stack" novalidate aria-label="Formulario de contacto">
+
+              <div class="form-group">
+                <label class="form-label" for="cf-name">Nombre completo *</label>
+                <input class="form-input" id="cf-name" type="text" placeholder="Tu nombre" required autocomplete="name"
+                  aria-required="true" />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="cf-email">Email *</label>
+                <input class="form-input" id="cf-email" type="email" placeholder="tu@email.com" required autocomplete="email"
+                  aria-required="true" />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="cf-subject">Asunto</label>
+                <input class="form-input" id="cf-subject" type="text" placeholder="¿En qué te podemos ayudar?" />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="cf-message">Mensaje *</label>
+                <textarea class="form-textarea" id="cf-message" placeholder="Cuéntanos tu consulta..." required
+                  aria-required="true" rows="5"></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-block btn-lg">
+                Enviar mensaje 🐾
+              </button>
+
+              <p style="font-size:.82rem;color:var(--neutral-400);text-align:center;margin-top:.5rem;">
+                Te responderemos en menos de 24 horas hábiles
+              </p>
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ mini -->
+    <section class="section" style="background:var(--neutral-100);" aria-labelledby="faq-heading">
+      <div class="container">
+        <span class="badge">FAQ</span>
+        <h2 class="section-title" id="faq-heading">Preguntas frecuentes</h2>
+        <p class="section-subtitle">Respuestas rápidas a las consultas más comunes</p>
+        <div style="max-width:700px;margin:0 auto;display:flex;flex-direction:column;gap:1rem;">
+          <details class="value-card" style="border-left-color:var(--teal-400);cursor:pointer;">
+            <summary style="font-weight:700;font-size:1rem;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;">
+              ¿Cuánto demora el envío? <span>▾</span>
+            </summary>
+            <p style="margin-top:.75rem;">Los envíos a Lima Metropolitana demoran entre 24 y 48 horas. Para provincias, el plazo es de 3 a 5 días hábiles.</p>
+          </details>
+          <details class="value-card" style="cursor:pointer;">
+            <summary style="font-weight:700;font-size:1rem;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;">
+              ¿Puedo devolver un producto? <span>▾</span>
+            </summary>
+            <p style="margin-top:.75rem;">Sí, aceptamos devoluciones en los primeros 7 días si el producto está sin abrir y en perfectas condiciones. Contáctanos por email.</p>
+          </details>
+          <details class="value-card" style="border-left-color:var(--teal-400);cursor:pointer;">
+            <summary style="font-weight:700;font-size:1rem;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;">
+              ¿Tienen tienda física? <span>▾</span>
+            </summary>
+            <p style="margin-top:.75rem;">Sí, nuestra tienda está en Av. Benavides 1234, Surco. Puedes visitar de lunes a sábado de 9am a 7pm o comprar por nuestra web.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="footer-placeholder"></div>
+
+</body>
+</html>
